@@ -14,7 +14,7 @@ npm run dev
 1. Push this project to a GitHub repository.
 2. In [Render](https://render.com), click **New + → Static Site** and connect your repository.
 3. Use these settings (also pre-configured in `render.yaml`):
-   - **Build Command:** `npm install && npm run build`
+   - **Build Command:** `npm install --include=dev && npm run build`
    - **Publish Directory:** `dist`
    - **Environment Variable:** `NODE_VERSION` = `22`
 4. Add a Rewrite rule under **Redirects/Rewrites**:
