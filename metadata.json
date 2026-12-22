@@ -1,0 +1,6 @@
+{
+  "name": "CPU Scheduling Simulator",
+  "description": "Interactive operating systems lab for visualizing FCFS, SJF, Round Robin, and Priority CPU scheduling algorithms with live Queue, Min-Heap Priority Queue, and PCB Linked List simulations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
