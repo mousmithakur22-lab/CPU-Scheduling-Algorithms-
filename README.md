@@ -1,26 +1,45 @@
-# CPU Scheduling Simulator
+# CPU Scheduling Simulator (Python Edition)
 
-Interactive operating systems simulator for FCFS, SJF (with optional preemptive SRTF), Round Robin, and Priority Scheduling, with live visualizations of the FIFO Queue, Min-Heap Priority Queue tree, and PCB Linked List.
+Complete pure-Python version (**zero TypeScript / zero Node.js required**) of the interactive CPU Scheduling Simulator.
+
+## Features
+- **Algorithms:** FCFS, SJF (Non-preemptive & Preemptive SRTF), Round Robin (custom time quantum), Priority Scheduling (Non-preemptive & Preemptive).
+- **Real Data Structures (`data_structures.py`):**
+  - `Queue` (FIFO Queue)
+  - `PriorityQueue` (Binary Min-Heap)
+  - `LinkedList` (Process Control Block table)
+- **Web Interface (`app.py` + `templates/` + `static/`):** Flask backend running every simulation, comparison, and CSV export in Python.
+- **Terminal CLI (`cli.py`):** Run interactively in the terminal without a browser.
+- **Unit Tests (`test_scheduler.py`):** Automated test suite using Python's built-in `unittest`.
 
 ## Run Locally
 
 ```bash
-npm install
-npm run dev
+pip install -r requirements.txt
+python app.py
 ```
 
-## Deploy on Render (Static Site)
+Open `http://127.0.0.1:5000` in your browser.
 
-1. Push this project to a GitHub repository.
-2. In [Render](https://render.com), click **New + → Static Site** and connect your repository.
-3. Use these settings (also pre-configured in `render.yaml`):
-   - **Build Command:** `npm install --include=dev && npm run build`
-   - **Publish Directory:** `dist`
-   - **Environment Variable:** `NODE_VERSION` = `22`
-4. Add a Rewrite rule under **Redirects/Rewrites**:
-   - **Source:** `/*`
-   - **Destination:** `/index.html`
-   - **Action:** `Rewrite`
-5. Click **Create Static Site**.
+To run the terminal CLI instead:
 
-No API keys or backend database are required.
+```bash
+python cli.py
+```
+
+To run tests:
+
+```bash
+python -m unittest test_scheduler.py -v
+```
+
+## Deploy on Render (Python Web Service — Zero npm errors)
+
+1. Push this repository directly to GitHub.
+2. In [Render](https://render.com), click **New + → Web Service** and connect your repository.
+3. Render automatically detects `render.yaml` at the repo root, or use these manual settings:
+   - **Runtime:** `Python 3`
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `gunicorn app:app`
+   - **Environment Variable:** `PYTHON_VERSION` = `3.11.9`
+4. Click **Create Web Service**.

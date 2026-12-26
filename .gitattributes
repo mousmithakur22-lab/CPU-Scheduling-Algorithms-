@@ -1,0 +1,10 @@
+# Exclude AI Studio live-preview wrapper files from GitHub language statistics
+# so GitHub reports the actual deployed Python application (app.py, scheduler.py, etc.).
+src/** linguist-vendored
+vite.config.ts linguist-vendored
+tsconfig.json linguist-vendored
+index.html linguist-vendored
+package.json linguist-vendored
+metadata.json linguist-vendored
+bun.lock linguist-vendored
+public/** linguist-vendored

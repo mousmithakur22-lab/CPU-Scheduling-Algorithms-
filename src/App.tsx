@@ -513,16 +513,7 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-white mt-10">
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
           <span>CPU Scheduling Simulator · FCFS, SJF, Round Robin, Priority</span>
-          <div className="flex flex-wrap items-center gap-4">
-            <span>Queue · Min-Heap Priority Queue · Linked List PCB</span>
-            <a
-              href="/cpu-scheduling-simulator-python.zip"
-              download="cpu-scheduling-simulator-python.zip"
-              className="font-medium text-blue-600 hover:text-blue-800 transition-colors whitespace-nowrap shrink-0"
-            >
-              Download Python (.zip)
-            </a>
-          </div>
+          <span>Queue · Min-Heap Priority Queue · Linked List PCB</span>
         </div>
       </footer>
     </div>
