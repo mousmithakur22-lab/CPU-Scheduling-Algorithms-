@@ -64,7 +64,7 @@ export function CompareView({
 
       {/* Visual Metric Bars */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
+        <div className="surface-card p-5">
           <h2 className="text-sm font-semibold text-slate-900 mb-1">
             Average Waiting Time (lower is better)
           </h2>
@@ -96,7 +96,7 @@ export function CompareView({
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
+        <div className="surface-card p-5">
           <h2 className="text-sm font-semibold text-slate-900 mb-1">
             Average Turnaround Time (lower is better)
           </h2>
@@ -130,7 +130,7 @@ export function CompareView({
       </div>
 
       {/* Mini Gantt Comparison Table */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="surface-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>

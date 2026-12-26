@@ -24,19 +24,19 @@ export function Header({
   isFinished,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <header className="sticky top-0 z-30 bg-white/88 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_12px_rgba(15,23,42,0.03)]">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
         <button
           type="button"
           onClick={() => onSelectTab('simulator')}
-          className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 hover:text-blue-600 transition-colors"
+          className="text-lg font-bold tracking-tight text-slate-950 whitespace-nowrap shrink-0 hover:text-blue-600 transition-colors"
         >
           CPU Scheduler
         </button>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600"
+          className="hidden sm:flex items-center gap-7 text-sm font-medium text-slate-600"
         >
           {NAV_ITEMS.map((item) => {
             const active = activeTab === item.id;
@@ -45,9 +45,9 @@ export function Header({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectTab(item.id)}
-                className={`py-1 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
+                className={`py-1.5 whitespace-nowrap shrink-0 transition-colors border-b-2 ${
                   active
-                    ? 'text-slate-900 border-blue-600'
+                    ? 'text-slate-950 font-semibold border-blue-600'
                     : 'border-transparent hover:text-slate-900 hover:border-slate-300'
                 }`}
               >
@@ -67,7 +67,7 @@ export function Header({
               onTogglePlay();
             }
           }}
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 active:bg-blue-800 transition-colors whitespace-nowrap shrink-0"
+          className="btn-elevated-blue inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white rounded-lg whitespace-nowrap shrink-0"
         >
           {isPlaying && activeTab === 'simulator' ? (
             <>

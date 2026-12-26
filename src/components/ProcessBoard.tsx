@@ -83,14 +83,14 @@ export function ProcessBoard({
   const showPriority = algorithm === 'PRIORITY';
 
   return (
-    <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+    <section className="surface-card overflow-hidden">
       {/* Top Algorithm Switcher Bar */}
-      <div className="p-5 border-b border-slate-200 flex flex-col gap-4">
+      <div className="p-5 sm:px-6 border-b border-slate-200/80 bg-gradient-to-b from-white to-slate-50/70 flex flex-col gap-4">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div
             role="tablist"
             aria-label="Scheduling algorithm"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg self-start"
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-100/90 border border-slate-200/70 rounded-xl self-start"
           >
             {ALGORITHMS.map((algo) => {
               const active = algorithm === algo;
@@ -101,10 +101,10 @@ export function ProcessBoard({
                   role="tab"
                   aria-selected={active}
                   onClick={() => onChangeAlgorithm(algo)}
-                  className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-3.5 py-2 text-xs sm:text-sm rounded-lg transition-all whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-blue-600 text-white shadow-sm'
-                      : 'text-slate-700 hover:text-slate-900 hover:bg-slate-200/70'
+                      ? 'btn-elevated-blue text-white font-semibold'
+                      : 'text-slate-700 font-medium hover:text-slate-900 hover:bg-white/75'
                   }`}
                 >
                   {ALGORITHM_META[algo].fullName === 'Round Robin'
@@ -286,12 +286,12 @@ export function ProcessBoard({
                 <div className="flex-1 flex items-center gap-3 min-w-0">
                   <div className="flex-1 min-w-0">
                     <div
-                      className="h-3.5 bg-slate-100 rounded-full overflow-hidden"
+                      className="h-3.5 bg-slate-100 rounded-full overflow-hidden shadow-[inset_0_1px_2px_rgba(15,23,42,0.08)]"
                       style={{ width: `${barSpanPct}%` }}
                       aria-label={`${proc.name} execution progress: ${executed} of ${proc.burstTime}`}
                     >
                       <div
-                        className="h-full rounded-full transition-transform duration-150 origin-left"
+                        className="h-full rounded-full progress-fill-gloss transition-transform duration-150 origin-left"
                         style={{
                           width: '100%',
                           transform: `scaleX(${fillPct / 100})`,
@@ -329,13 +329,13 @@ export function ProcessBoard({
       </div>
 
       {/* Bottom Playback & Actions Bar */}
-      <div className="px-5 py-4 bg-slate-50/70 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div className="px-5 sm:px-6 py-4 bg-slate-50/80 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={onAddProcess}
             disabled={processes.length >= 10}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0"
+            className="btn-elevated-emerald inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white rounded-lg disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
             <span>Add Process</span>
@@ -345,7 +345,7 @@ export function ProcessBoard({
             type="button"
             onClick={onTogglePlay}
             disabled={processes.length === 0}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0"
+            className="btn-elevated-blue inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white rounded-lg disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             {isPlaying ? (
               <>
@@ -363,7 +363,7 @@ export function ProcessBoard({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300/90 rounded-lg shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:bg-slate-50 hover:border-slate-400 transition-colors whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span>Reset</span>

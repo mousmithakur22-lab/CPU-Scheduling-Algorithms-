@@ -76,7 +76,7 @@ export function GuideView({ onSelectAlgorithm }: GuideViewProps) {
             return (
               <div
                 key={algo}
-                className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4"
+                className="surface-card p-5 flex flex-col justify-between gap-4"
               >
                 <div>
                   <div className="flex items-baseline justify-between gap-2">
@@ -121,7 +121,7 @@ export function GuideView({ onSelectAlgorithm }: GuideViewProps) {
         <h2 className="text-base font-semibold text-slate-900">
           02. Core Data Structures
         </h2>
-        <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-200">
+        <div className="surface-card divide-y divide-slate-200">
           {DATA_STRUCTURES_GUIDE.map((item) => (
             <div
               key={item.name}
@@ -147,7 +147,7 @@ export function GuideView({ onSelectAlgorithm }: GuideViewProps) {
         <h2 className="text-base font-semibold text-slate-900">
           03. Performance Equations
         </h2>
-        <div className="bg-white border border-slate-200 rounded-xl grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+        <div className="surface-card grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
           <div className="divide-y divide-slate-200">
             {FORMULAS.slice(0, 2).map((f) => (
               <div key={f.term} className="p-5">

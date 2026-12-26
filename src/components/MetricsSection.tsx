@@ -127,12 +127,12 @@ export function MetricsSection({ metrics, results, algorithmLabel }: MetricsSect
   return (
     <section className="space-y-5">
       {/* Full-width 5-column KPI Summary Strip */}
-      <div className="bg-white border border-slate-200 rounded-xl grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+      <div className="surface-card grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 overflow-hidden">
         {kpis.map((kpi) => (
-          <div key={kpi.label} className="p-4 sm:p-5">
+          <div key={kpi.label} className="p-4 sm:p-5 hover:bg-slate-50/70 transition-colors">
             <p className="text-xs font-medium text-slate-500">{kpi.label}</p>
             <div className="mt-1.5 flex items-baseline gap-1.5">
-              <span className="text-2xl font-semibold tracking-tight text-slate-900 font-mono tabular-nums">
+              <span className="text-2xl font-semibold tracking-tight text-slate-950 font-mono tabular-nums">
                 {kpi.value}
               </span>
               {kpi.unit && (
@@ -145,8 +145,8 @@ export function MetricsSection({ metrics, results, algorithmLabel }: MetricsSect
       </div>
 
       {/* Per-Process Metrics Table */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div className="surface-card overflow-hidden">
+        <div className="px-5 sm:px-6 py-4 border-b border-slate-200/80 bg-gradient-to-b from-white to-slate-50/70 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold text-slate-900">
               Process Metrics Table

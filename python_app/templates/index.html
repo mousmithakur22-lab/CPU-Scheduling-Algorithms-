@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CPU Scheduling Simulator</title>
+    <meta
+      name="description"
+      content="Python-powered interactive CPU Scheduling Simulator for FCFS, SJF/SRTF, Round Robin, and Priority Scheduling with Queue, Min-Heap Priority Queue, and PCB Linked List visualizations."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <button type="button" class="brand" id="brand-btn">CPU Scheduler</button>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <button type="button" class="nav-link active" data-tab="simulator">Simulator</button>
+          <button type="button" class="nav-link" data-tab="structures">Data Structures</button>
+          <button type="button" class="nav-link" data-tab="compare">Compare</button>
+          <button type="button" class="nav-link" data-tab="guide">Guide</button>
+        </nav>
+
+        <button type="button" class="btn btn-primary" id="header-play-btn">Run</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Simulator View -->
+      <section id="view-simulator" class="view-section">
+        <div class="page-head">
+          <div>
+            <h1>CPU Scheduling Visualization</h1>
+            <p class="subtitle" id="simulator-subtitle">First Come First Served · FIFO Queue · 4 processes</p>
+          </div>
+          <p class="shortcuts">Shortcuts: Space play/pause · Arrow keys step · R reset</p>
+        </div>
+
+        <div class="sandbox-grid">
+          <div class="stage-col">
+            <div class="card">
+              <div class="board-head">
+                <div class="board-controls-row">
+                  <div class="algo-tabs" role="tablist" aria-label="Scheduling algorithm" id="algo-tabs"></div>
+                  <div class="algo-options" id="algo-options"></div>
+                </div>
+                <div class="preset-row">
+                  <div class="preset-list" id="preset-list"></div>
+                  <span class="mono tick-counter" id="tick-counter">t = 0 / 0</span>
+                </div>
+              </div>
+
+              <div id="process-list" class="process-list"></div>
+
+              <div class="playback-bar">
+                <div class="btn-group">
+                  <button type="button" class="btn btn-emerald" id="add-process-btn">+ Add Process</button>
+                  <button type="button" class="btn btn-primary" id="play-btn">Replay</button>
+                  <button type="button" class="btn btn-outline" id="reset-btn">Reset</button>
+                </div>
+                <div class="btn-group">
+                  <div class="stepper">
+                    <button type="button" id="step-back-btn" aria-label="Step back">&#8249;</button>
+                    <button type="button" id="step-fwd-btn" aria-label="Step forward">&#8250;</button>
+                  </div>
+                  <div class="speed-group" id="speed-group" aria-label="Playback speed"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card gantt-card" id="gantt-simulator"></div>
+          </div>
+
+          <aside class="deck-col">
+            <div class="card dsa-card" id="dsa-compact"></div>
+          </aside>
+        </div>
+
+        <div id="metrics-container" class="metrics-stack"></div>
+      </section>
+
+      <!-- Data Structures View -->
+      <section id="view-structures" class="view-section hidden">
+        <div class="page-head">
+          <div>
+            <h1>Live Data Structures Inspector</h1>
+            <p class="subtitle" id="structures-subtitle">Inspect ready queue, binary min-heap tree, and linked PCB list at each tick.</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="ds-play-btn">Play</button>
+            <div class="stepper">
+              <button type="button" id="ds-step-back-btn" aria-label="Step back">&#8249;</button>
+              <span class="stepper-label mono" id="ds-tick-label">t=0/0</span>
+              <button type="button" id="ds-step-fwd-btn" aria-label="Step forward">&#8250;</button>
+            </div>
+            <button type="button" class="btn btn-outline" id="ds-reset-btn">Reset</button>
+          </div>
+        </div>
+        <div class="algo-tabs inline-tabs" id="ds-algo-tabs"></div>
+        <div class="card dsa-card" id="dsa-expanded"></div>
+        <div class="card gantt-card" id="gantt-structures"></div>
+      </section>
+
+      <!-- Compare View -->
+      <section id="view-compare" class="view-section hidden">
+        <div class="page-head">
+          <div>
+            <h1>Algorithm Comparison</h1>
+            <p class="subtitle" id="compare-subtitle">All scheduling algorithms compared on your active workload.</p>
+          </div>
+          <label class="quantum-pill">
+            <span>Round Robin Quantum</span>
+            <input type="number" id="compare-quantum-input" min="1" max="12" value="2" />
+          </label>
+        </div>
+        <div id="compare-content" class="compare-stack"></div>
+      </section>
+
+      <!-- Guide View -->
+      <section id="view-guide" class="view-section hidden">
+        <div class="page-head">
+          <div>
+            <h1>Scheduling &amp; DSA Reference</h1>
+            <p class="subtitle">How classic operating system schedulers pair algorithmic policies with Python data structures.</p>
+          </div>
+        </div>
+        <div id="guide-content" class="guide-stack"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>CPU Scheduling Simulator · Powered by Python (Flask)</span>
+        <span>Queue · Min-Heap Priority Queue · Linked List PCB</span>
+      </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </body>
+</html>

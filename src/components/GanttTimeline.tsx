@@ -44,7 +44,7 @@ export function GanttTimeline({
   const progressPct = (currentTick / totalTime) * 100;
 
   return (
-    <section className="bg-white border border-slate-200 rounded-xl p-5">
+    <section className="surface-card p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <h2 className="text-base font-semibold text-slate-900">
@@ -98,7 +98,7 @@ export function GanttTimeline({
             }
           }}
           onClick={handleTrackClick}
-          className="relative h-12 w-full bg-slate-100 rounded-lg overflow-hidden flex cursor-pointer select-none border border-slate-200"
+          className="relative h-14 w-full bg-slate-100 rounded-xl overflow-hidden flex cursor-pointer select-none border border-slate-300/80 shadow-[inset_0_1px_3px_rgba(15,23,42,0.08)]"
         >
           {segments.map((seg, idx) => {
             const widthPct = ((seg.end - seg.start) / totalTime) * 100;
@@ -125,7 +125,7 @@ export function GanttTimeline({
                   opacity: segOpacity,
                 }}
                 className={`relative h-full flex items-center justify-center border-r border-white/60 last:border-r-0 transition-opacity duration-150 ${
-                  isIdle ? 'gantt-idle-pattern text-slate-600' : 'text-white'
+                  isIdle ? 'gantt-idle-pattern text-slate-600' : 'progress-fill-gloss text-white hover:brightness-105'
                 } ${isActive ? 'ring-2 ring-inset ring-white/80' : ''}`}
               >
                 {widthPct >= 4.5 && (
@@ -151,8 +151,8 @@ export function GanttTimeline({
           className="absolute top-0 bottom-0 pointer-events-none"
           style={{ left: `${progressPct}%` }}
         >
-          <div className="absolute top-0 bottom-0 -left-px w-0.5 bg-slate-900" />
-          <div className="absolute -top-0.5 -left-[5px] w-2.5 h-2.5 bg-slate-900 rotate-45" />
+          <div className="absolute top-0 bottom-0 -left-px w-0.5 bg-slate-900 shadow-[0_0_0_1px_rgba(255,255,255,0.65)]" />
+          <div className="absolute -top-0.5 -left-[5px] w-2.5 h-2.5 bg-slate-900 rotate-45 shadow-[0_0_0_2px_#fff]" />
         </div>
       </div>
 

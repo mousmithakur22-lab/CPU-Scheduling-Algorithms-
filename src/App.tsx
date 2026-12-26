@@ -304,7 +304,7 @@ export default function App() {
   const isFinished = totalTime > 0 && currentTick >= totalTime;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
+    <div className="min-h-screen flex flex-col text-slate-900">
       <Header
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -516,11 +516,11 @@ export default function App() {
           <div className="flex flex-wrap items-center gap-4">
             <span>Queue · Min-Heap Priority Queue · Linked List PCB</span>
             <a
-              href="/cpu-scheduling-simulator.zip"
-              download="cpu-scheduling-simulator.zip"
+              href="/cpu-scheduling-simulator-python.zip"
+              download="cpu-scheduling-simulator-python.zip"
               className="font-medium text-blue-600 hover:text-blue-800 transition-colors whitespace-nowrap shrink-0"
             >
-              Download source (.zip)
+              Download Python (.zip)
             </a>
           </div>
         </div>

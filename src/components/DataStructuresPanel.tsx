@@ -107,7 +107,7 @@ function LinkedListRow({ nodes, compact }: { nodes: LinkedListNodeSnapshot[]; co
   }
 
   return (
-    <div className="overflow-x-auto pb-2">
+    <div className="overflow-x-auto pb-2 table-scroll-clean">
       <div className="inline-flex items-center gap-1.5 min-w-max">
         <span className="font-mono text-[11px] font-semibold text-slate-500 pr-1">
           HEAD
@@ -176,14 +176,14 @@ export function DataStructuresPanel({
 
   return (
     <aside
-      className={`bg-white border border-slate-200 rounded-xl divide-y divide-slate-200 ${
+      className={`surface-card divide-y divide-slate-200/80 overflow-hidden ${
         expanded ? 'w-full' : 'h-full flex flex-col'
       }`}
     >
       {/* Current CPU Execution State */}
-      <div className="p-5">
+      <div className="p-5 sm:p-6">
         <div className="flex items-center justify-between gap-2 mb-3">
-          <h2 className="text-base font-semibold text-slate-900">
+          <h2 className="text-base font-semibold tracking-tight text-slate-900">
             Active CPU & Event
           </h2>
           <span className="font-mono text-xs tabular-nums text-slate-500">
@@ -191,9 +191,9 @@ export function DataStructuresPanel({
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3.5 p-3 rounded-xl bg-slate-50/90 border border-slate-200/70">
           <div
-            className="w-12 h-12 rounded-lg flex items-center justify-center font-mono font-semibold text-sm text-white shrink-0"
+            className="w-12 h-12 rounded-xl progress-fill-gloss flex items-center justify-center font-mono font-semibold text-sm text-white shrink-0 shadow-[0_4px_10px_-2px_rgba(15,23,42,0.24)]"
             style={{
               backgroundColor: snapshot?.runningPid ? snapshot.runningColor : '#94A3B8',
             }}
